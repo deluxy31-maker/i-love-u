@@ -1,4 +1,17 @@
-<!DOCTYPE html>
+<!DOCTYPE html>    <!-- Этот блок идет сразу после закрытия .book-trigger внутри #content -->
+    <div style="margin-top: 28px;">
+      <a href="page2.html" class="login-btn" style="display: inline-block; width: auto; padding: 12px 30px; text-decoration: none;">Дальше ➡️</a>
+    </div>
+  </div>
+
+  <!-- Модальное окно книги (должно быть снаружи #content!) -->
+  <div id="book-modal" onclick="closeBookOutside(event)">
+    <div class="book-pages">
+      <h3>Для тебя ❤️</h3>
+      <p>Ваш текст признания из исходного файла...</p>
+      <button class="close-book" onclick="closeBook()">Закрыть книжку</button>
+    </div>
+  </div>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
