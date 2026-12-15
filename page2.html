@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Наш таймер ❤️</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background: #0b1619 url('forest.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    text-align: center;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 15, 18, 0.55);
+    backdrop-filter: blur(3px);
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+    width: 100%;
+    animation: fadeIn 0.8s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.8);
+  }
+
+  /* Блок таймера */
+  .timer-box {
+    background: rgba(20, 35, 40, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    padding: 20px 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+
+  .time-unit {
+    background: rgba(0, 0, 0, 0.35);
+    padding: 12px 5px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .time-val {
+    font-size: 24px;
+    font-weight: 700;
+    color: #81e6d9;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .time-label {
+    font-size: 12px;
+    color: #b0c4c9;
+    margin-top: 4px;
+  }
+
+  /* Стрелка от таймера к фото */
+  .arrow-block {
+    margin: 15px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .arrow-text {
+    font-size: 16px;
+    font-weight: 500;
+    color: #f6e0b5;
+    background: rgba(20, 35, 40, 0.7);
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: 1px solid rgba(246, 224, 181, 0.3);
+  }
+
+  .arrow-svg {
+    width: 36px;
+    height: 44px;
+    stroke: #f6e0b5;
+    stroke-width: 2.5;
+    fill: none;
+    animation: bounce 1.8s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* Фото по центру */
+  .photo-card {
+    display: inline-block;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.75);
+  }
+
+  .photo-card img {
+    display: block;
+    width: 100%;
+    max-width: 270px;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+
+  /* Кнопки навигации */
+  .nav-buttons {
+    margin-top: 28px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .nav-btn {
+    padding: 12px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.2s;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .btn-back {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .btn-back:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .btn-next {
+    background: #2c7a7b;
+    border-color: #319795;
+  }
+
+  .btn-next:hover {
+    background: #319795;
+  }
+
+  @media (max-width: 520px) {
+    .timer-box {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .time-unit:nth-child(4),
+    .time-unit:nth-child(5) {
+      grid-column: span 1;
+    }
+    .time-val {
+      font-size: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Мы вместе уже ❤️</h1>
+
+    <!-- Живой таймер -->
+    <div class="timer-box">
+      <div class="time-unit">
+        <div class="time-val" id="days">0</div>
+        <div class="time-label">дней</div>
+      </div>
+      <div class="time-unit">
+        <div class="time-val" id="hours">00</div>
+        <div class="time-label">часов</div>
+      </div>
+      <div class="time-unit">
+        <div class="time-val" id="minutes">00</div>
+        <div class="time-label">минут</div>
+      </div>
+      <div class="time-unit">
+        <div class="time-val" id="seconds">00</div>
+        <div class="time-label">секунд</div>
+      </div>
+      <div class="time-unit">
+        <div class="time-val" id="ms">000</div>
+        <div class="time-label">мс</div>
+      </div>
+    </div>
+
+    <!-- Стрелка и подпись -->
+    <div class="arrow-block">
+      <div class="arrow-text">С ним ты встречаешься по этому таймеру 👇</div>
+      <svg class="arrow-svg" viewBox="0 0 24 32">
+        <path d="M12 2 L12 28 M5 21 L12 28 L19 21" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <!-- Фото по середине -->
+    <div class="photo-card">
+      <img src="boyfriend.jpg" alt="Твой парень">
+    </div>
+
+    <!-- Навигация (кнопка на 3 страницу уже заготовлена) -->
+    <div class="nav-buttons">
+      <a href="index.html" class="nav-btn btn-back">⬅️ Назад</a>
+      <a href="page3.html" class="nav-btn btn-next">Дальше ➡️</a>
+    </div>
+  </div>
+
+<script>
+  // Укажи здесь точный год начала отношений (сейчас стоит 24 октября 2025)
+  const startDate = new Date('2025-10-24T00:00:00').getTime();
+
+  function updateTimer() {
+    const now = Date.now();
+    let diff = now - startDate;
+    if (diff < 0) diff = 0;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / 1000 / 60) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+    const ms = diff % 1000;
+
+    document.getElementById('days').textContent = days;
+    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    document.getElementById('ms').textContent = String(ms).padStart(3, '0');
+
+    requestAnimationFrame(updateTimer);
+  }
+
+  requestAnimationFrame(updateTimer);
+</script>
+</body>
+</html>
