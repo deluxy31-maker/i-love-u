@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Для тебя ❤️</title>
+<title>Наш таймер ❤️</title>
 <style>
   * {
     box-sizing: border-box;
@@ -18,12 +18,13 @@
     background-size: cover;
     color: #fff;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    padding: 25px 15px;
+    text-align: center;
   }
 
-  /* Затемнение фона для читаемости */
   body::before {
     content: "";
     position: fixed;
@@ -33,78 +34,12 @@
     z-index: 0;
   }
 
-  /* Экран с паролем */
-  #login-box {
+  .container {
     position: relative;
     z-index: 1;
-    background: rgba(20, 35, 40, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    padding: 35px 25px;
-    border-radius: 20px;
-    text-align: center;
-    max-width: 340px;
+    max-width: 650px;
     width: 100%;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
-  }
-
-  #login-box h2 {
-    font-size: 20px;
-    margin-bottom: 10px;
-    font-weight: 500;
-  }
-
-  #login-box p {
-    font-size: 14px;
-    color: #b0c4c9;
-    margin-bottom: 20px;
-  }
-
-  input {
-    width: 100%;
-    padding: 12px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(0, 0, 0, 0.4);
-    color: #fff;
-    font-size: 18px;
-    text-align: center;
-    outline: none;
-    margin-bottom: 15px;
-  }
-
-  button.login-btn {
-    width: 100%;
-    padding: 12px;
-    border-radius: 12px;
-    border: none;
-    background: #2c7a7b;
-    color: #fff;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-
-  button.login-btn:hover {
-    background: #319795;
-  }
-
-  #error {
-    color: #fc8181;
-    font-size: 13px;
-    margin-top: 10px;
-    display: none;
-  }
-
-  /* Основной контент */
-  #content {
-    display: none;
-    position: relative;
-    z-index: 1;
-    max-width: 900px;
-    width: 100%;
-    text-align: center;
-    animation: fadeIn 1s ease;
+    animation: fadeIn 0.8s ease;
   }
 
   @keyframes fadeIn {
@@ -113,268 +48,219 @@
   }
 
   h1 {
-    font-size: 36px;
-    margin-bottom: 25px;
+    font-size: 28px;
+    margin-bottom: 20px;
     text-shadow: 0 4px 15px rgba(0,0,0,0.8);
-    letter-spacing: 1px;
   }
 
-  .layout {
+  /* Блок таймера */
+  .timer-box {
+    background: rgba(20, 35, 40, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    padding: 20px 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: 20px;
-    align-items: center;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
   }
 
-  .photos-col {
+  .time-unit {
+    background: rgba(0, 0, 0, 0.35);
+    padding: 12px 5px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .time-val {
+    font-size: 24px;
+    font-weight: 700;
+    color: #81e6d9;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .time-label {
+    font-size: 12px;
+    color: #b0c4c9;
+    margin-top: 4px;
+  }
+
+  /* Стрелка от таймера к фото */
+  .arrow-block {
+    margin: 15px 0;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    align-items: center;
+    gap: 6px;
   }
 
-  .photos-col img {
+  .arrow-text {
+    font-size: 16px;
+    font-weight: 500;
+    color: #f6e0b5;
+    background: rgba(20, 35, 40, 0.7);
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: 1px solid rgba(246, 224, 181, 0.3);
+  }
+
+  .arrow-svg {
+    width: 36px;
+    height: 44px;
+    stroke: #f6e0b5;
+    stroke-width: 2.5;
+    fill: none;
+    animation: bounce 1.8s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* Фото по центру */
+  .photo-card {
+    display: inline-block;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.75);
+  }
+
+  .photo-card img {
+    display: block;
     width: 100%;
-    max-width: 220px;
-    height: 220px;
+    max-width: 270px;
+    height: 340px;
     object-fit: cover;
     border-radius: 16px;
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-    margin: 0 auto;
   }
 
-  .video-box video {
-    width: 100%;
-    max-width: 300px;
-    border-radius: 20px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    box-shadow: 0 15px 40px rgba(0,0,0,0.7);
-  }
-
-  /* Кликабельная книжка */
-  .book-trigger {
-    margin-top: 30px;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    cursor: pointer;
-    transition: transform 0.3s ease;
-  }
-
-  .book-trigger:hover {
-    transform: scale(1.06);
-  }
-
-  .book-cover {
-    width: 130px;
-    height: 165px;
-    background: linear-gradient(135deg, #5c2b29 0%, #3a1816 100%);
-    border-radius: 6px 14px 14px 6px;
-    border-left: 10px solid #240d0c;
-    box-shadow: 0 12px 28px rgba(0,0,0,0.75), inset 0 0 15px rgba(255,215,150,0.15);
+  /* Кнопки навигации */
+  .nav-buttons {
+    margin-top: 28px;
     display: flex;
-    flex-direction: column;
     justify-content: center;
-    align-items: center;
-    padding: 12px;
-    border-top: 1px solid rgba(255, 215, 160, 0.3);
-    border-right: 2px solid #e6dcc8;
-    border-bottom: 2px solid #e6dcc8;
+    gap: 15px;
   }
 
-  .book-cover span.icon {
-    font-size: 32px;
-    margin-bottom: 8px;
-  }
-
-  .book-cover span.label {
-    font-size: 13px;
-    color: #f6e0b5;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-  }
-
-  .book-hint {
-    margin-top: 8px;
-    font-size: 13px;
-    color: #d1e2e6;
-    text-shadow: 0 2px 6px rgba(0,0,0,0.8);
-  }
-
-  /* Модальное окно открытой книги */
-  #book-modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.78);
-    backdrop-filter: blur(5px);
-    z-index: 100;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-  }
-
-  .book-pages {
-    background: #fdf6e7;
-    color: #2c221e;
-    max-width: 520px;
-    width: 100%;
-    padding: 35px 28px 28px;
-    border-radius: 16px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.85), inset 0 0 40px rgba(194, 168, 128, 0.35);
-    border: 3px solid #5c2b29;
-    position: relative;
-    text-align: left;
-    animation: openBook 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  }
-
-  @keyframes openBook {
-    from { opacity: 0; transform: scale(0.75) rotateX(15deg); }
-    to { opacity: 1; transform: scale(1) rotateX(0); }
-  }
-
-  .book-pages h3 {
-    text-align: center;
-    color: #6b2d2b;
-    font-size: 20px;
-    margin-bottom: 16px;
-    font-family: Georgia, serif;
-  }
-
-  .book-pages p {
-    font-family: Georgia, serif;
-    font-size: 16px;
-    line-height: 1.65;
-    color: #362923;
-    text-indent: 20px;
-  }
-
-  .close-book {
-    display: block;
-    margin: 22px auto 0;
-    padding: 10px 26px;
-    background: #5c2b29;
-    color: #fdf6e7;
-    border: none;
-    border-radius: 10px;
-    font-size: 14px;
-    cursor: pointer;
+  .nav-btn {
+    padding: 12px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
     transition: 0.2s;
+    border: 1px solid rgba(255, 255, 255, 0.2);
   }
 
-  .close-book:hover {
-    background: #783835;
+  .btn-back {
+    background: rgba(255, 255, 255, 0.12);
   }
 
-  /* Адаптация под телефон */
-  @media (max-width: 768px) {
-    .layout {
-      grid-template-columns: 1fr;
+  .btn-back:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .btn-next {
+    background: #2c7a7b;
+    border-color: #319795;
+  }
+
+  .btn-next:hover {
+    background: #319795;
+  }
+
+  @media (max-width: 520px) {
+    .timer-box {
+      grid-template-columns: repeat(3, 1fr);
     }
-    .photos-col {
-      flex-direction: row;
-      justify-content: center;
+    .time-unit:nth-child(4),
+    .time-unit:nth-child(5) {
+      grid-column: span 1;
     }
-    .photos-col img {
-      width: 45%;
-      height: 170px;
-    }
-    .book-pages {
-      padding: 25px 20px;
-    }
-    .book-pages p {
-      font-size: 15px;
+    .time-val {
+      font-size: 20px;
     }
   }
 </style>
 </head>
 <body>
 
-  <!-- Окно ввода пароля -->
-  <div id="login-box">
-    <h2>Введи нашу дату ❤️</h2>
-    <p>Подсказка: день.месяц</p>
-    <input type="text" id="pass" placeholder="Например: 01.01" maxlength="5">
-    <button class="login-btn" onclick="checkPass()">Открыть</button>
-    <div id="error">Неверная дата, попробуй ещё раз</div>
-  </div>
+  <div class="container">
+    <h1>Мы вместе уже ❤️</h1>
 
-  <!-- Скрытый сайт -->
-  <div id="content">
-    <h1>Я тебя люблю ❤️</h1>
-    <div class="layout">
-      <!-- Левые фото -->
-      <div class="photos-col">
-        <img src="photo1.jpg" alt="Фото 1">
-        <img src="photo2.jpg" alt="Фото 2">
+    <!-- Живой таймер -->
+    <div class="timer-box">
+      <div class="time-unit">
+        <div class="time-val" id="days">0</div>
+        <div class="time-label">дней</div>
       </div>
-
-      <!-- Видео по центру -->
-      <div class="video-box">
-        <video id="love-video" controls playsinline>
-          <source src="video.mp4" type="video/mp4">
-        </video>
+      <div class="time-unit">
+        <div class="time-val" id="hours">00</div>
+        <div class="time-label">часов</div>
       </div>
-
-      <!-- Правые фото -->
-      <div class="photos-col">
-        <img src="photo3.jpg" alt="Фото 3">
-        <img src="photo4.jpg" alt="Фото 4">
+      <div class="time-unit">
+        <div class="time-val" id="minutes">00</div>
+        <div class="time-label">минут</div>
+      </div>
+      <div class="time-unit">
+        <div class="time-val" id="seconds">00</div>
+        <div class="time-label">секунд</div>
+      </div>
+      <div class="time-unit">
+        <div class="time-val" id="ms">000</div>
+        <div class="time-label">мс</div>
       </div>
     </div>
 
-    <!-- Кликабельная книжка -->
-    <div class="book-trigger" onclick="openBook()">
-      <div class="book-cover">
-        <span class="icon">📖</span>
-        <span class="label">Прочитай меня</span>
-      </div>
-      <div class="book-hint">Нажми на книжку ❤️</div>
+    <!-- Стрелка и подпись -->
+    <div class="arrow-block">
+      <div class="arrow-text">С ним ты встречаешься по этому таймеру 👇</div>
+      <svg class="arrow-svg" viewBox="0 0 24 32">
+        <path d="M12 2 L12 28 M5 21 L12 28 L19 21" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
     </div>
-  </div>
 
-  <!-- Открытая книга с текстом -->
-  <div id="book-modal" onclick="closeBookOutside(event)">
-    <div class="book-pages">
-      <h3>Для тебя ❤️</h3>
-      <p>
-        Любовь пришла в мою жизнь нежданно, будто первый солнечный луч после долгой унылой зимы. Она тихо проникла в сердце и наполнила его теплом, которого мне так не хватало. Каждый твой взгляд рождает во мне желание улыбаться, а каждое слово оставляет сладкий след в памяти. Я понял, что счастье — это просто быть рядом, делить радости и заботы, поддерживать друг друга даже в самые непростые моменты. Любовь — это, наверно, смотреть в одну сторону и чувствовать одинаково, даже если мир вокруг меняется.
-      </p>
-      <button class="close-book" onclick="closeBook()">Закрыть книжку</button>
+    <!-- Фото по середине -->
+    <div class="photo-card">
+      <img src="boyfriend.jpg" alt="Твой парень">
+    </div>
+
+    <!-- Навигация (кнопка на 3 страницу уже заготовлена) -->
+    <div class="nav-buttons">
+      <a href="index.html" class="nav-btn btn-back">⬅️ Назад</a>
+      <a href="page3.html" class="nav-btn btn-next">Дальше ➡️</a>
     </div>
   </div>
 
 <script>
-  function checkPass() {
-    const val = document.getElementById('pass').value.trim();
-    if (val === '24.10') {
-      document.getElementById('login-box').style.display = 'none';
-      document.getElementById('content').style.display = 'block';
-      document.getElementById('love-video').play().catch(() => {});
-    } else {
-      document.getElementById('error').style.display = 'block';
-    }
+  // Укажи здесь точный год начала отношений (сейчас стоит 24 октября 2025)
+  const startDate = new Date('2026-10-24T00:00:00').getTime();
+
+  function updateTimer() {
+    const now = Date.now();
+    let diff = now - startDate;
+    if (diff < 0) diff = 0;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / 1000 / 60) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+    const ms = diff % 1000;
+
+    document.getElementById('days').textContent = days;
+    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    document.getElementById('ms').textContent = String(ms).padStart(3, '0');
+
+    requestAnimationFrame(updateTimer);
   }
 
-  document.getElementById('pass').addEventListener('keypress', function(e) {
-    if (e.key === 'Enter') checkPass();
-  });
-
-  function openBook() {
-    document.getElementById('book-modal').style.display = 'flex';
-  }
-
-  function closeBook() {
-    document.getElementById('book-modal').style.display = 'none';
-  }
-
-  function closeBookOutside(e) {
-    if (e.target.id === 'book-modal') {
-      closeBook();
-    }
-  }
+  requestAnimationFrame(updateTimer);
 </script>
-
 </body>
 </html>
-
